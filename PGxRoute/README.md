@@ -77,7 +77,7 @@ Retrieval runs in three steps (`pgxroute/steps/retrieval.py`):
 
 | Router | Code | Reads | Picks by |
 |---|---|---|---|
-| `rule` | `pgxroute/routers/rule.py` | the SI | three rules: no gene and no variant → Reasoning-only; exactly one gene, at least one variant, exactly one drug and no condition → API-only; otherwise → Full |
+| `rule` | `pgxroute/routers/rule.py` | the SI | three rules: no gene and no variant → Reasoning-only; exactly one gene, at least one variant and exactly one drug → API-only; otherwise → Full |
 | `logreg`, `xgboost` | `pgxroute/routers/ml/` | the question text | TF-IDF features with logistic regression or XGBoost |
 | `fg`, `sf` | `pgxroute/routers/rl/` | the question text | Qwen3-8B with the facet-guided (`fg`) or self-faceted (`sf`) prompt, untrained or GRPO-trained |
 
@@ -92,9 +92,7 @@ python -m pgxroute.router --router rule --question "A 52-year-old man ..."
 python run.py --router xgboost --questions questions.jsonl --out answers/   # route, then answer
 ```
 
-- **Rule baseline.** Every question, common ones included, first goes through the SI step. The
-  lookup-built SI has no condition vocabulary, so `route` applies the rules without conditions;
-  pass `conditions` to `routers.rule.pick` if you have them.
+- **Rule baseline.** Every question, common ones included, first goes through the SI step.
 - **Text classifiers.** TF-IDF over word 1–2-grams (minimum document frequency 2, sublinear term
   frequency), with logistic regression (scikit-learn defaults, `max_iter` 4000) or XGBoost (300
   trees, depth 4, learning rate 0.1, row/column subsampling 0.9/0.7). In the paper, they learn to
