@@ -1,10 +1,10 @@
-# PGxRoute: routers and answer pipelines of PGx-RAVE
+# PGxRoute: routers and answer pipelines of PGx-RAV
 
-PGxRoute is the route-and-answer part of PGx-RAVE. A router reads each question and sends it to
+PGxRoute is the route-and-answer part of PGx-RAV. A router reads each question and sends it to
 one of three answer pipelines; each pipeline is matched to one question tier and gathers only the
 evidence that tier needs.
 
-PGx-RAVE is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
+PGx-RAV is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
 needs verification by a licensed pharmacist or clinician.
 
 ## Pipelines

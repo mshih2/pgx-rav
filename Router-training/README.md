@@ -1,7 +1,7 @@
 # Router training
 
 GRPO training of the LLM router of PGxRoute (Qwen3-8B with the `fg` or `sf` prompt). This is the
-Evolve loop in which the verifier's score trains the router: at every training step, the
+loop in which the verifier's score trains the router: at every training step, the
 questions in the batch are answered by the PGxRoute pipelines and the answers are scored by the
 Verifier, live. The verl used for training is included in this folder.
 
