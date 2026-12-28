@@ -1,6 +1,6 @@
-# PGx-RAVE atomic-claim verifier
+# PGx-RAV atomic-claim verifier
 
-Code for the Verify step of PGx-RAVE. It scores an answer claim by claim against long-form ground
+Code for the Verify step of PGx-RAV. It scores an answer claim by claim against long-form ground
 truth (GT) and returns precision (P), recall (R) and F1.5, together with the label and credit of
 every claim. The labels show where an answer loses facts: GT claims it misses, claims it gets
 wrong, and correct claims outside the GT.

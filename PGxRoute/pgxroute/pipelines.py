@@ -1,4 +1,4 @@
-"""The three PGx-RAVE answer pipelines.
+"""The three PGx-RAV answer pipelines.
 
   api_only        SI -> CPIC API -> reasoner
   reasoning_only  reasoner only (general-medicine prompt; no CPIC, no retrieval)

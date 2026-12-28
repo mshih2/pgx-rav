@@ -1,25 +1,29 @@
-# PGx-RAVE
+# PGx-RAV
 
-Code, prompts, question bank and results for PGx-RAVE (Route, Answer, Verify, Evolve), an agentic
+Code, prompts, question bank and results for PGx-RAV (Route, Answer, Verify), an agentic
 framework that answers open-ended pharmacogenomic (PGx) questions from the guidance of the
 Clinical Pharmacogenetics Implementation Consortium (CPIC).
 
-PGx-RAVE is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
+PGx-RAV is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
 needs verification by a licensed pharmacist or clinician.
 
 
 **Additions for the review response.** `Results/` holds the frontier models' answers, the verifier's labels, per-question scores and the routers' routing decisions; one pipeline run is included as an example because runs differ little. The ground truth was corrected on 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68): 34 claim changes, listed in `Question-bank/gt_v2_changes.jsonl`, with the previous claims kept as `gt_claims_v1`. Each question in `Question-bank/` carries a `validation_status` flag recording how it was checked.
 
-## The four steps
+## The three steps
 
 | Step | What it does | Folder |
 |---|---|---|
 | Route | A router reads the question and sends it to one of three answer pipelines. | [`PGxRoute/`](PGxRoute/) |
 | Answer | The pipeline gathers only the evidence the question's tier needs (none, one CPIC API lookup, or the lookup plus CPIC guideline and supplement passages) and answers with a mid-size open model (27B–31B). | [`PGxRoute/`](PGxRoute/) |
 | Verify | An atomic-claim verifier splits the answer and the ground truth (GT) into single-fact claims, labels and grades each claim, and returns precision, recall and F1.5. | [`Verifier/`](Verifier/) |
-| Evolve | The verifier's results feed back into the system, in two loops. The verifier's score trains the router (the code is in this repository). Its claim labels guided one round of prompt fixes, steered by the authors and largely carried out by LLMs, with no code here; an evolving agent that automates this loop is future work. | [`Router-training/`](Router-training/) |
 
 Route and Answer together are called PGxRoute.
+
+The verifier's results also feed back into the system, in two loops. Its score trains the router
+(the code is in [`Router-training/`](Router-training/)). Its claim labels guided one round of prompt
+fixes, steered by the authors and largely carried out by LLMs, with no code here; an evolving agent
+that automates this loop is in development.
 
 ## Repository layout
 
