@@ -113,9 +113,9 @@ question, whose GT claims did not change, it is the score in the first two folde
 | `fg_untrained`, `fg_optimal`, `fg_token_efficient` | the pick of the facet-guided (FG) LLM router: untrained, and trained with cost weight 0.4 and 0.8 |
 | `sf_untrained`, `sf_optimal`, `sf_token_efficient` | the pick of the self-faceted (SF) LLM router: untrained, and trained with cost weight 0.2 and 0.8 |
 | `logistic_regression`, `xgboost` | the picks of the two text classifiers |
-| `rule_baseline` | the pick of the rule baseline |
+| `rule_baseline` | the pick of the rule-based router |
 
-The untrained routers and the rule baseline are not trained, so no fold applies to them.
+The untrained routers and the rule-based router are not trained, so no fold applies to them.
 
 ## Frontier answers
 
