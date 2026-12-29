@@ -66,9 +66,9 @@ One JSON record per scored answer:
 | `system` | the pipeline or the model |
 | `run` | `r1` for a pipeline; `main` or `repeat<k>` for a frontier model |
 | `question_id`, `tier` | as in the question bank |
-| `gt_version` | `v1`: the original GT claims, which the scores reported in the paper use; `v2`: the corrected claims |
+| `gt_version` | `v1`: the original GT claims; `v2`: the corrected claims. The scores reported in the paper use `v2`, as described under [Scores](#scores) |
 | `label_judge` | the labelling judge |
-| `scored` | `paper` for the scoring behind the reported results, otherwise the date of a later scoring |
+| `scored` | `paper` for the first scoring, otherwise the date of a later scoring |
 | `n_answer_claims`, `n_gt_claims`, `n_extra` | the claim counts that enter the score |
 | `P`, `R`, `F1.5` | the scores of this answer |
 | `answer_claims` | one entry per answer claim: `claim`, `label` (`addressed`, `partially_addressed`, `extra` or `wrong`), `matching_gt` (indices into `gt_claims`, where the judge named any) and `credit` (the grading judge's credit, for `addressed` and `partially_addressed` claims) |
@@ -90,20 +90,14 @@ The scores follow `../Verifier`:
 A router's score on a question is the score of the pipeline it picked (`routing/decisions.csv`),
 and 0 where it sent a common question to API-only or Full.
 
-| Column | Content |
-|---|---|
-| `answer_set` | `paper` or `rerun` |
-| `kind`, `system` | `pipeline`, `router` (the nine routers of `routing/decisions.csv`) or `frontier`, and its name |
-| `question_id`, `tier` | as in the question bank |
-| `n_answers` | the number of scored answers behind the row; 0 where API-only or Full gave no answer to a common question (score 0) |
-| `P_gt_v1`, `R_gt_v1`, `F1.5_gt_v1` | the score with the original GT claims: the mean over the system's answers to the question |
-| `P_gt_v2`, `R_gt_v2`, `F1.5_gt_v2` | the score with the corrected GT claims |
+A frontier model's score on a question is the mean over its answers to that question.
 
-For the 10 questions whose claims were corrected, the corrected score is the original score plus
-the difference between the two scorings of 2026-11-28 (`v2` minus the `v1` control), so that it
-changes only by what the correction changes and not by the variation between two scorings of the
-same answer. For every other question the two scores are the same. A frontier model has no row for
-a question it gave no answer to.
+The scores reported in the paper use the corrected GT claims (`v2`). For the 10 questions whose
+claims were corrected, the reported score is the score in `verifier-labels/pipelines` or
+`verifier-labels/frontier-paper` plus the difference between the two scorings in
+`verifier-labels/gt-v2-rescoring` (`v2` minus the `v1` control). It thus changes only by what the
+correction changes, and not by the variation between two scorings of the same answer. For every other
+question, whose GT claims did not change, it is the score in the first two folders as it stands.
 
 ## Routing decisions
 

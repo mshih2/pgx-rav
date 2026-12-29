@@ -79,7 +79,7 @@ CPIC source.
 
 - `gt_claims` holds the corrected claims (version 2): 2,026 claims in the evaluation set.
 - For the 10 changed questions, `gt_claims_v1` keeps the original claims (version 1): 2,040 claims
-  in the evaluation set. The scores reported in the paper use version 1; `../../Results` holds
+  in the evaluation set. The scores reported in the paper use version 2; `../../Results` holds
   the scores of these 10 questions against both versions.
 - `ground_truth`, the long-form answer, was not edited. Where it differs from `gt_claims`, the
   claims are the corrected text.

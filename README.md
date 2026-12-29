@@ -60,8 +60,8 @@ The bank has 165 English questions, 55 per tier. Tiers are defined by where the 
 
 Thirty questions (10 per tier) were used to tune the pipeline prompts and test basic routing
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
-2,040 GT claims (2,026 in GT version 2, which corrects the claims of 10 questions after an audit;
-the scores reported in the paper use the original claims, and the bank keeps both).
+2,026 GT claims in GT version 2, which corrects the claims of 10 questions after an audit (2,040
+before). The scores reported in the paper use version 2; the bank keeps both.
 
 We built the bank with three licensed pharmacists experienced in interpreting CPIC guidelines.
 They defined with us the principles for a question-answer pair (the elements a question must
