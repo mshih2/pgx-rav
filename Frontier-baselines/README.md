@@ -111,6 +111,14 @@ MAX_TOOL_CALLS=30 MAX_MODEL_LEN=131072 python run_qwen_search.py --questions que
     --out answers/qwen_search_30.jsonl --ids 0,2,5
 ```
 
+For the common questions the script was run with `--optional-tools`. It replaces the sentence of the
+tool description that makes a search the first call with one that lets the model decide whether the
+question needs CPIC material and, if not, answer without a tool call:
+
+```bash
+python run_qwen_search.py --questions common_questions.jsonl --out answers/qwen_search_common.jsonl --optional-tools
+```
+
 `tokens` adds up the input and output of every turn, so text the model has read counts again in each
 later turn. Calls that fail on the site's side (blocked, rate-limited or a server error) are left out
 of the call count and the tokens. The answers and scores are in `../Results/search-baseline`.
