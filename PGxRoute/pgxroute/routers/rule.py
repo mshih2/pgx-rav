@@ -1,4 +1,4 @@
-"""Rule baseline: three rules over the key elements of the structured input (SI).
+"""Rule-based router: three rules over the key elements of the structured input (SI).
 
   no gene and no variant                                   -> reasoning_only
   exactly one gene, at least one variant, exactly one drug -> api_only

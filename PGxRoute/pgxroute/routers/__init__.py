@@ -1,6 +1,6 @@
 """Routers that pick one answer pipeline per question.
 
-  rule.py   rule baseline over the structured input's genes, variants and drugs
+  rule.py   rule-based router over the structured input's genes, variants and drugs
   ml/       text classifiers: TF-IDF + logistic regression or XGBoost
   rl/       LLM routers (Qwen3-8B, facet-guided or self-faceted prompt), untrained or
             GRPO-trained

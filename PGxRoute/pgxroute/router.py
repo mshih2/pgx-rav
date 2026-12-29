@@ -1,6 +1,6 @@
 """Pick the pipeline for a question with one of five routers.
 
-  rule      rule baseline over the SI's genes, variants and drugs   (routers/rule.py)
+  rule      rule-based router over the SI's genes, variants, drugs  (routers/rule.py)
   logreg    TF-IDF + logistic regression                            (routers/ml)
   xgboost   TF-IDF + XGBoost                                        (routers/ml)
   fg        LLM router, facet-guided prompt                         (routers/rl)

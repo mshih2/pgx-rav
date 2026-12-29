@@ -92,7 +92,7 @@ python -m pgxroute.router --router rule --question "A 52-year-old man ..."
 python run.py --router xgboost --questions questions.jsonl --out answers/   # route, then answer
 ```
 
-- **Rule baseline.** Every question, common ones included, first goes through the SI step.
+- **Rule-based router.** Every question, common ones included, first goes through the SI step.
 - **Text classifiers.** TF-IDF over word 1–2-grams (minimum document frequency 2, sublinear term
   frequency), with logistic regression (scikit-learn defaults, `max_iter` 4000) or XGBoost (300
   trees, depth 4, learning rate 0.1, row/column subsampling 0.9/0.7). In the paper, they learn to
@@ -222,7 +222,7 @@ pgxroute/                  Python package
   steps/                   the steps the pipelines chain
     si_builder.py  cpic_api.py  retrieval.py  reasoner.py  critique.py  citation.py
   routers/
-    rule.py                rule baseline
+    rule.py                rule-based router
     ml/text_classifier.py  TF-IDF + logistic regression / XGBoost
     rl/llm_router.py       Qwen3-8B router, FG and SF prompts
 prompts/                   the six pipeline prompts; routers/ holds the router prompts
@@ -241,7 +241,7 @@ tools/                     offline bank-preparation tools (never run at answer t
 | `pgxroute/steps/reasoner.py` | Reasoner request and answer cleaning |
 | `pgxroute/steps/critique.py` | Critique of the Full pipeline's draft |
 | `pgxroute/steps/citation.py` | Strips model-written citation identifiers and appends the CPIC guideline link |
-| `pgxroute/routers/rule.py` | Rule baseline over the SI's genes, variants and drugs |
+| `pgxroute/routers/rule.py` | Rule-based router over the SI's genes, variants and drugs |
 | `pgxroute/routers/ml/text_classifier.py` | TF-IDF text classifiers: train, save, load, route, out-of-fold picks |
 | `pgxroute/routers/rl/llm_router.py` | LLM router: builds the FG or SF prompt, samples, parses the JSON after `</think>`, resamples |
 | `prompts/` | The six pipeline prompts, and `prompts/routers/` with the FG and SF router templates and `tool_lines.json`, the tool descriptions both templates fill in at `{tool_list}` |

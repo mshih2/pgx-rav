@@ -29,7 +29,7 @@ that automates this loop is in development.
 
 | Folder | What it holds |
 |---|---|
-| [`PGxRoute/`](PGxRoute/) | The three answer pipelines (Reasoning-only, API-only, Full) and five routers: a rule baseline, two TF-IDF text classifiers (logistic regression, XGBoost) and Qwen3-8B LLM routers with the facet-guided (FG) or self-faceted (SF) prompt |
+| [`PGxRoute/`](PGxRoute/) | The three answer pipelines (Reasoning-only, API-only, Full) and five routers: a rule-based router, two TF-IDF text classifiers (logistic regression, XGBoost) and Qwen3-8B LLM routers with the facet-guided (FG) or self-faceted (SF) prompt |
 | [`Verifier/`](Verifier/) | The atomic-claim verifier: claim decomposition, the labelling and grading judges, and the scores |
 | [`Router-training/`](Router-training/) | GRPO training of the LLM routers, with rewards computed live from the PGxRoute pipelines and the Verifier (includes the modified verl it runs on) |
 | [`Question-generation/`](Question-generation/) | Code that builds a question bank: questions, GT and curated GT claims for the three tiers, cross-reviewed by two LLMs before a human check |
