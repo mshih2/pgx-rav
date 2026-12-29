@@ -37,8 +37,8 @@ that automates this loop is in development.
 | [`Question-bank/ai-assisted/`](Question-bank/ai-assisted/) | The other 153 questions (IDs 12–164), generated with AI assistance, each with its GT answer and GT claims |
 | [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) | The 34 corrections that make GT version 2, each with the claim before and after and its basis |
 | [`Question-bank/folds.txt`](Question-bank/folds.txt) | The text classifiers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
-| [`Frontier-baselines/`](Frontier-baselines/) | The system prompts and runner used to ask frontier models with web search the same questions |
-| [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines and frontier models, the routers' decisions, and the frontier models' answers |
+| [`Frontier-baselines/`](Frontier-baselines/) | The system prompts and runners used to ask frontier models with web search, and the pipelines' own reasoner with web search, the same questions |
+| [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines and frontier models, the routers' decisions, the frontier models' answers, and the answers and scores of the same-model search baseline |
 
 Each code folder has its own README, requirements and licence. PGxRoute and the Verifier run on
 their own; the other folders build on them:
@@ -93,6 +93,7 @@ question's `validation_status` in the bank records this.
 | Verifier | Grok 4.5 (labelling judge) | xAI API, `XAI_API_KEY` |
 | Question-generation | Claude Opus 4.8, Claude Fable 5.1 | Anthropic API, `ANTHROPIC_API_KEY` |
 | Frontier-baselines | GPT-5.4, GPT-5.6-sol, Gemini-3.8-flash, Gemini-3.1-pro-preview (with web search) | `OPENAI_API_KEY`, `GEMINI_API_KEY` |
+| Frontier-baselines, same-model search baseline | Qwen3.8-27B; Google Search through Gemini-3.8-flash | your own vLLM server; `SEARCH_API_URL`, `SEARCH_API_KEY` |
 
 Server addresses and model names are set through environment variables, described in each
 folder's README. API keys are read from the environment (Question-generation also accepts an
@@ -118,8 +119,8 @@ python Verifier/run.py --input items.jsonl --out results/
 ## Not included
 
 Besides code and prompts, this repository holds the question bank (`Question-bank/`) and, in
-`Results/`, the verifier's labels and scores, the routers' decisions and the frontier models'
-answers. It holds no trained routers; `PGxRoute/` and `Router-training/` describe how to train
+`Results/`, the verifier's labels and scores, the routers' decisions and the answers of the
+frontier models and the search baseline. It holds no trained routers; `PGxRoute/` and `Router-training/` describe how to train
 your own.
 
 **Retrieval corpus.** The Full pipeline retrieves from a text corpus built once, offline, from

@@ -13,6 +13,8 @@ frontier models' answers on the 135 evaluation questions of the question bank
 | `routing/decisions.csv` | the pipeline each of the nine routers picked for each question, and the question's fold |
 | `frontier-answers/paper/<model>.jsonl` | the frontier models' answers reported in the paper |
 | `frontier-answers/rerun/<model>.jsonl` | the frontier models' rerun answers |
+| `search-baseline/answers.jsonl` | the answers of Qwen3.8-27B with web search, the same-model search baseline |
+| `search-baseline/scores.csv` | its per-question scores |
 
 ## What was scored
 
@@ -128,8 +130,30 @@ answer text), `n_search_calls`, `search_queries` and `finish_reason` (Gemini mod
 `usage` (the API's usage record). `tokens` is input plus output tokens for a GPT model, and
 prompt, candidate and thought tokens for a Gemini model.
 
+## Same-model search baseline
+
+`search-baseline/` holds one answer of Qwen3.8-27B with web search
+(`../Frontier-baselines/run_qwen_search.py`) to each of the 90 hard and intermediate questions. The
+model had 12 tool calls per question; the 47 questions that used all 12 were run again with 30, and
+the second answer is the one kept.
+
+In the first run, NCBI Bookshelf blocked a page on 11 questions (6, 8, 14, 19, 50, 66, 91, 95, 107,
+119, 163). They were run again after the script was changed to read that book from NCBI's open-access
+archive, and the new answers are kept (`rerun` = `true`). The other 79 questions had requested no
+Bookshelf page, and their answers come from the script before that change.
+
+`answers.jsonl` has one record per question: `answer_set`, `system`, `run`, `question_id`, `tier`,
+`rerun`, `answer`, `finish_reason`, `call_limit` (12 or 30), `n_tool_calls`, `n_search_calls`,
+`n_fetch_calls`, `tool_calls` and `tokens` (input plus output, added up over all turns). Each entry of
+`tool_calls` gives the `tool`, its `arg` (the query or address), the `outcome`, and the `result_urls`
+of a search or the `part` and `n_parts` of a fetched page. The text of the pages is not included.
+
+`scores.csv` gives, per question, the claim counts, `P`, `R`, `F1.5` and `tokens`. The answers were
+scored once, on 2026-12-28, against the corrected GT claims (`v2`), with the formulas above. The
+claim-by-claim labels are not included.
+
 ## Licence
 
 The files in this folder are under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0, `LICENSE`). The frontier models' answers may quote text from the web pages they
+(CC BY 4.0, `LICENSE`). The answers of the frontier models and the search baseline may quote text from the web pages they
 searched, which remains under its owners' terms.
