@@ -127,9 +127,13 @@ prompt, candidate and thought tokens for a Gemini model.
 ## Same-model search baseline
 
 `search-baseline/` holds one answer of Qwen3.8-27B with web search
-(`../Frontier-baselines/run_qwen_search.py`) to each of the 90 hard and intermediate questions. The
-model had 12 tool calls per question; the 47 questions that used all 12 were run again with 30, and
-the second answer is the one kept.
+(`../Frontier-baselines/run_qwen_search.py`) to each of the 135 evaluation questions. On the 90 hard
+and intermediate questions the model had 12 tool calls per question; the 47 questions that used all
+12 were run again with 30, and the second answer is the one kept.
+
+The 45 common questions were run with `--optional-tools`, which lets the model answer without a tool
+call when a question needs no CPIC material. The model called no tool on any of them, so their
+`tool_calls` are empty and their `tokens` are those of a single turn.
 
 In the first run, NCBI Bookshelf blocked a page on 11 questions (6, 8, 14, 19, 50, 66, 91, 95, 107,
 119, 163). They were run again after the script was changed to read that book from NCBI's open-access
@@ -143,7 +147,8 @@ Bookshelf page, and their answers come from the script before that change.
 of a search or the `part` and `n_parts` of a fetched page. The text of the pages is not included.
 
 `scores.csv` gives, per question, the claim counts, `P`, `R`, `F1.5` and `tokens`. The answers were
-scored once, on 2026-12-28, against the corrected GT claims (`v2`), with the formulas above. The
+scored once (hard and intermediate on 2026-12-28, common on 2026-12-29) against the corrected GT
+claims (`v2`), with the formulas above. The
 claim-by-claim labels are not included.
 
 ## Licence

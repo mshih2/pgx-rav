@@ -58,6 +58,14 @@ Tools. You cannot open web pages yourself, but you can call two tools. To call o
 Find your evidence through search. Your first call is a search on the question. After that, fetch pages that a search returned, pages they link to, or further parts of them. Search again with different words when what you have read does not cover every part of the question.
 You may call tools at most {MAX_TOOL_CALLS} times in total. When you are ready, write your full answer with no tag."""
 
+# --optional-tools: the model decides whether a question needs CPIC material (used for the common questions).
+SEARCH_FIRST = "Find your evidence through search. Your first call is a search on the question. After that, fetch pages that a search returned, pages they link to, or further parts of them."
+SEARCH_IF_NEEDED = ("Decide for yourself whether the question needs CPIC material. "
+                    "If it does not, write your full answer directly, without calling a tool. "
+                    "If it does, find your evidence through search: your first call is a search on the question; "
+                    "after that, fetch pages that a search returned, pages they link to, or further parts of them.")
+assert SEARCH_FIRST in TOOLS
+
 FORCE_FINAL = ("No more tool calls are available. Write your full answer now, from what you have "
                "read so far, with no tag.")
 
@@ -439,10 +447,13 @@ def main():
     ap.add_argument("--prompt", default=str(HERE / "prompts" / "system_prompt_search_baseline.txt"))
     ap.add_argument("--ids", default="", help="comma-separated question ids (default: all)")
     ap.add_argument("--workers", type=int, default=1, help="questions answered at the same time")
+    ap.add_argument("--optional-tools", action="store_true",
+                    help="let the model answer without a tool call when the question needs no CPIC material")
     a = ap.parse_args()
     if not SEARCH_API_URL or not os.environ.get("SEARCH_API_KEY"):
         ap.error("set SEARCH_API_URL and SEARCH_API_KEY")
-    system = Path(a.prompt).read_text(encoding="utf-8").rstrip() + "\n" + TOOLS
+    tools = TOOLS.replace(SEARCH_FIRST, SEARCH_IF_NEEDED) if a.optional_tools else TOOLS
+    system = Path(a.prompt).read_text(encoding="utf-8").rstrip() + "\n" + tools
     qs = [json.loads(l) for l in open(a.questions, encoding="utf-8") if l.strip()]
     if a.ids:
         want = {int(x) for x in a.ids.split(",")}
