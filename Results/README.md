@@ -54,8 +54,8 @@ calls per question. Scored on 2026-11-27. Seven answers are missing:
 were corrected after an audit (`../Question-bank/gt_corrections.jsonl`). For these questions, the
 pipeline answers, each frontier model's `main` answer of the paper runs and its rerun answer were
 scored again on 2026-11-28 through the whole verifier, once against the corrected claims
-(`gt_set` = `corrected`) and once against the claims before the correction as a control
-(`before_correction`): 107 answers, 214 records. An answer is decomposed and labelled anew in each
+(`gt_set` = `corrected`) and once against the claims before the audit as a control
+(`before_audit`): 107 answers, 214 records. An answer is decomposed and labelled anew in each
 scoring, so a control record is not identical to the earlier record of the same answer.
 
 ## Verifier labels
@@ -68,7 +68,7 @@ One JSON record per scored answer:
 | `system` | the pipeline or the model |
 | `run` | `r1` for a pipeline; `main` or `repeat<k>` for a frontier model |
 | `question_id`, `tier` | as in the question bank |
-| `gt_set` | `corrected`: scored against the GT claims of the question bank, which include the audit's corrections; `before_correction`: scored against the claims before these corrections (the same claims for a question the audit did not change). The scores reported in the paper use the corrected claims, as described under [Scores](#scores) |
+| `gt_set` | `corrected`: scored against the GT claims of the question bank, which include the audit's corrections; `before_audit`: scored against the claims as they were before the audit (the same claims for a question the audit did not change). The scores reported in the paper use the corrected claims, as described under [Scores](#scores) |
 | `label_judge` | the labelling judge |
 | `scored` | `paper` for the first scoring, otherwise the date of a later scoring |
 | `n_answer_claims`, `n_gt_claims`, `n_extra` | the claim counts that enter the score |
@@ -97,9 +97,9 @@ A frontier model's score on a question is the mean over its answers to that ques
 The scores reported in the paper use the corrected GT claims. For the 10 questions whose
 claims were corrected, the reported score is the score in `verifier-labels/pipelines` or
 `verifier-labels/frontier-paper` plus the difference between the two scorings in
-`verifier-labels/gt-correction-rescoring` (`corrected` minus the `before_correction` control). It
-thus changes only by what the correction changes, and not by the variation between two scorings of
-the same answer. For every other question, whose GT claims did not change, it is the score in the
+`verifier-labels/gt-correction-rescoring` (`corrected` minus the `before_audit` control). It thus
+changes only by what the correction changes, and not by the variation between two scorings of the
+same answer. For every other question, whose GT claims did not change, it is the score in the
 first two folders as it stands.
 
 ## Routing decisions
@@ -148,9 +148,8 @@ Bookshelf page, and their answers come from the script before that change.
 of a search or the `part` and `n_parts` of a fetched page. The text of the pages is not included.
 
 `scores.csv` gives, per question, the claim counts, `P`, `R`, `F1.5` and `tokens`. The answers were
-scored once (hard and intermediate on 2026-12-28, common on 2026-12-29) against the corrected GT
-claims (`v2`), with the formulas above. The
-claim-by-claim labels are not included.
+scored once (hard and intermediate on 2026-12-28, common on 2026-12-29) against the GT claims of the
+question bank, with the formulas above. The claim-by-claim labels are not included.
 
 ## Licence
 
