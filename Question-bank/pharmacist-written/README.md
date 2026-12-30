@@ -41,7 +41,7 @@ the format of `../ai-assisted/questions_with_gt.jsonl`:
 
 An LLM-assisted audit of the GT claims (2026-11-28) covered questions 0, 1, 4, 5 and 6 of this
 folder and changed claims of questions 1, 5 and 6. `gt_claims` holds the corrected claims, which
-the scores reported in the paper use; `../gt_v2_changes.jsonl` lists each change with the claim
+the scores reported in the paper use; `../gt_corrections.jsonl` lists each change with the claim
 before and after and its basis in the CPIC source. `ground_truth` was
 not edited; where it differs from `gt_claims`, the claims are the corrected text.
 

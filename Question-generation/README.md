@@ -155,7 +155,7 @@ IDs or a whole tier, and `python run.py --workers 2 ...` sets the parallelism.
 ## Outputs
 
 Every question's work is kept in `work/questions/<qid>/`: its question, CPIC lookup, passage
-bundle, both selections, the final set, every GT version, both reviews and the settlement of each
+bundle, both selections, the final set, every draft of the GT, both reviews and the settlement of each
 round, the claims at each stage, and a log of which model ran each step.
 
 `work/bank.jsonl` has one `{"question_id", "tier", "question", "ground_truth", "gt_claims",
