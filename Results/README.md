@@ -9,7 +9,7 @@ frontier models' answers on the 135 evaluation questions of the question bank
 | `verifier-labels/pipelines/<pipeline>.jsonl` | the three pipelines' answers, claim by claim |
 | `verifier-labels/frontier-paper/<model>.jsonl` | the frontier models' answers reported in the paper, claim by claim |
 | `verifier-labels/frontier-rerun/<model>.jsonl` | the frontier models' rerun answers (CPIC-links prompt), claim by claim |
-| `verifier-labels/gt-v2-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again against the corrected claims and, as a control, against the claims before the correction |
+| `verifier-labels/gt-correction-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again against the corrected claims and, as a control, against the claims before the correction |
 | `routing/decisions.csv` | the pipeline each of the nine routers picked for each question, and the question's fold |
 | `frontier-answers/paper/<model>.jsonl` | the frontier models' answers reported in the paper |
 | `frontier-answers/rerun/<model>.jsonl` | the frontier models' rerun answers |
@@ -51,12 +51,12 @@ calls per question. Scored on 2026-11-27. Seven answers are missing:
 | `gemini-3.1-pro-preview` | 66, 79, 84 | no usable reply after three resends |
 
 **Rescoring after the GT audit.** The GT claims of 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68)
-were corrected after an audit (`../Question-bank/gt_v2_changes.jsonl`). For these questions, the
+were corrected after an audit (`../Question-bank/gt_corrections.jsonl`). For these questions, the
 pipeline answers, each frontier model's `main` answer of the paper runs and its rerun answer were
 scored again on 2026-11-28 through the whole verifier, once against the corrected claims
-(`gt_version` = `v2`) and once against the original claims as a control (`v1`): 107 answers, 214
-records. An answer is decomposed and labelled anew in each scoring, so a control record is not
-identical to the earlier record of the same answer.
+(`gt_set` = `corrected`) and once against the claims before the correction as a control
+(`before_correction`): 107 answers, 214 records. An answer is decomposed and labelled anew in each
+scoring, so a control record is not identical to the earlier record of the same answer.
 
 ## Verifier labels
 
@@ -68,7 +68,7 @@ One JSON record per scored answer:
 | `system` | the pipeline or the model |
 | `run` | `r1` for a pipeline; `main` or `repeat<k>` for a frontier model |
 | `question_id`, `tier` | as in the question bank |
-| `gt_version` | `v2`: the GT claims of the question bank, which include the audit's corrections; `v1`: the claims before these corrections. The scores reported in the paper use `v2`, as described under [Scores](#scores) |
+| `gt_set` | `corrected`: scored against the GT claims of the question bank, which include the audit's corrections; `before_correction`: scored against the claims before these corrections (the same claims for a question the audit did not change). The scores reported in the paper use the corrected claims, as described under [Scores](#scores) |
 | `label_judge` | the labelling judge |
 | `scored` | `paper` for the first scoring, otherwise the date of a later scoring |
 | `n_answer_claims`, `n_gt_claims`, `n_extra` | the claim counts that enter the score |
@@ -94,12 +94,13 @@ and 0 where it sent a common question to API-only or Full.
 
 A frontier model's score on a question is the mean over its answers to that question.
 
-The scores reported in the paper use the corrected GT claims (`v2`). For the 10 questions whose
+The scores reported in the paper use the corrected GT claims. For the 10 questions whose
 claims were corrected, the reported score is the score in `verifier-labels/pipelines` or
 `verifier-labels/frontier-paper` plus the difference between the two scorings in
-`verifier-labels/gt-v2-rescoring` (`v2` minus the `v1` control). It thus changes only by what the
-correction changes, and not by the variation between two scorings of the same answer. For every other
-question, whose GT claims did not change, it is the score in the first two folders as it stands.
+`verifier-labels/gt-correction-rescoring` (`corrected` minus the `before_correction` control). It
+thus changes only by what the correction changes, and not by the variation between two scorings of
+the same answer. For every other question, whose GT claims did not change, it is the score in the
+first two folders as it stands.
 
 ## Routing decisions
 

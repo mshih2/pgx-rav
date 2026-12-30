@@ -74,7 +74,7 @@ The audit also covered six questions listed under the first two statuses (0, 1, 
 
 The audit led to 34 changes in the GT claims of 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66 and
 68; seven of them in this folder): 18 claims rewritten, 15 deleted and 1 added.
-`../gt_v2_changes.jsonl` lists each change with the claim before and after and the basis in the
+`../gt_corrections.jsonl` lists each change with the claim before and after and the basis in the
 CPIC source.
 
 - `gt_claims` holds the corrected claims, which the scores reported in the paper use.

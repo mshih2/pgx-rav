@@ -58,7 +58,7 @@ Thirty questions (10 per tier) were used to tune the pipeline prompts and test b
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
 2,026 GT claims. An audit made 34 corrections to the GT claims of 10 questions (1, 5, 6, 12, 25,
 45, 55, 64, 66, 68); the bank holds the corrected claims, the scores reported in the paper use
-them, and [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) lists each
+them, and [`Question-bank/gt_corrections.jsonl`](Question-bank/gt_corrections.jsonl) lists each
 correction with the claim before and after and its basis.
 
 We built the bank with three licensed pharmacists experienced in interpreting CPIC guidelines.
