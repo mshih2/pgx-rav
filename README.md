@@ -7,9 +7,6 @@ Clinical Pharmacogenetics Implementation Consortium (CPIC).
 PGx-RAV is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
 needs verification by a licensed pharmacist or clinician.
 
-
-**Additions for the review response.** `Results/` holds the frontier models' answers, the verifier's labels, per-question scores and the routers' routing decisions; one pipeline run is included as an example because runs differ little. The ground truth was corrected on 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68): 34 claim changes, listed in `Question-bank/gt_v2_changes.jsonl`, with the previous claims kept as `gt_claims_v1`. Each question in `Question-bank/` carries a `validation_status` flag recording how it was checked.
-
 ## The three steps
 
 | Step | What it does | Folder |
@@ -38,7 +35,7 @@ that automates this loop is in development.
 | [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) | The 34 corrections that make GT version 2, each with the claim before and after and its basis |
 | [`Question-bank/folds.txt`](Question-bank/folds.txt) | The text classifiers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
 | [`Frontier-baselines/`](Frontier-baselines/) | The system prompts and runners used to ask frontier models with web search, and the pipelines' own reasoner with web search, the same questions |
-| [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines and frontier models, the routers' decisions, the frontier models' answers, and the answers and scores of the same-model search baseline |
+| [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines (one run, as an example, because runs differ little) and frontier models, the routers' decisions, the frontier models' answers, and the answers and scores of the same-model search baseline |
 
 Each code folder has its own README, requirements and licence. PGxRoute and the Verifier run on
 their own; the other folders build on them:
@@ -60,8 +57,10 @@ The bank has 165 English questions, 55 per tier. Tiers are defined by where the 
 
 Thirty questions (10 per tier) were used to tune the pipeline prompts and test basic routing
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
-2,026 GT claims in GT version 2, which corrects the claims of 10 questions after an audit (2,040
-before). The scores reported in the paper use version 2; the bank keeps both.
+2,026 GT claims in GT version 2 (2,040 before). Version 2 corrects the claims of 10 questions
+(1, 5, 6, 12, 25, 45, 55, 64, 66, 68) after an audit: 34 claim changes, listed in
+[`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl). The scores reported in
+the paper use version 2; the bank keeps the previous claims of these questions as `gt_claims_v1`.
 
 We built the bank with three licensed pharmacists experienced in interpreting CPIC guidelines.
 They defined with us the principles for a question-answer pair (the elements a question must
