@@ -37,13 +37,12 @@ the format of `../ai-assisted/questions_with_gt.jsonl`:
 | `validation_status` | `pharmacist-written` (1–3, 5–11) or `pharmacist-reviewed` (0, 4); the four values are defined in `../ai-assisted/README.md` |
 | `question` | the question text |
 | `ground_truth` | the GT answer |
-| `gt_claims` | the curated GT claims, version 2 |
-| `gt_claims_v1` | the original GT claims; present only for the questions whose claims changed (1, 5, 6) |
+| `gt_claims` | the curated GT claims |
 
 An LLM-assisted audit of the GT claims (2026-11-28) covered questions 0, 1, 4, 5 and 6 of this
 folder and changed claims of questions 1, 5 and 6. `gt_claims` holds the corrected claims, which
-the scores reported in the paper use, and `gt_claims_v1` the original ones;
-`../gt_v2_changes.jsonl` lists each change with its basis in the CPIC source. `ground_truth` was
+the scores reported in the paper use; `../gt_v2_changes.jsonl` lists each change with the claim
+before and after and its basis in the CPIC source. `ground_truth` was
 not edited; where it differs from `gt_claims`, the claims are the corrected text.
 
 Each GT follows the same format: step-by-step reasoning, the key data points and their sources,

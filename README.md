@@ -32,7 +32,6 @@ that automates this loop is in development.
 | [`Question-generation/`](Question-generation/) | Code that builds a question bank: questions, GT and curated GT claims for the three tiers, cross-reviewed by two LLMs before a human check |
 | [`Question-bank/pharmacist-written/`](Question-bank/pharmacist-written/) | The 12 hard questions with IDs 0–11: ten written by pharmacists and the two that replaced the pharmacists' other pairs, each with its GT answer and GT claims |
 | [`Question-bank/ai-assisted/`](Question-bank/ai-assisted/) | The other 153 questions (IDs 12–164), generated with AI assistance, each with its GT answer and GT claims |
-| [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) | The 34 corrections that make GT version 2, each with the claim before and after and its basis |
 | [`Question-bank/folds.txt`](Question-bank/folds.txt) | The text classifiers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
 | [`Frontier-baselines/`](Frontier-baselines/) | The system prompts and runners used to ask frontier models with web search, and the pipelines' own reasoner with web search, the same questions |
 | [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines (one run, as an example, because runs differ little) and frontier models, the routers' decisions, the frontier models' answers, and the answers and scores of the same-model search baseline |
@@ -57,10 +56,10 @@ The bank has 165 English questions, 55 per tier. Tiers are defined by where the 
 
 Thirty questions (10 per tier) were used to tune the pipeline prompts and test basic routing
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
-2,026 GT claims in GT version 2 (2,040 before). Version 2 corrects the claims of 10 questions
-(1, 5, 6, 12, 25, 45, 55, 64, 66, 68) after an audit: 34 claim changes, listed in
-[`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl). The scores reported in
-the paper use version 2; the bank keeps the previous claims of these questions as `gt_claims_v1`.
+2,026 GT claims. An audit made 34 corrections to the GT claims of 10 questions (1, 5, 6, 12, 25,
+45, 55, 64, 66, 68); the bank holds the corrected claims, the scores reported in the paper use
+them, and [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) lists each
+correction with the claim before and after and its basis.
 
 We built the bank with three licensed pharmacists experienced in interpreting CPIC guidelines.
 They defined with us the principles for a question-answer pair (the elements a question must

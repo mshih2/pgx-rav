@@ -11,7 +11,7 @@ scores answers against.
 The bank has 165 English questions, 55 per tier. Tiers are defined by where the evidence lives.
 Thirty questions (10 per tier) were used to tune the pipeline prompts and test basic routing
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
-2,040 GT claims (2,026 after the corrections of GT version 2, below).
+2,026 GT claims.
 
 | Tier | Evidence an answer needs | Questions | Evaluation | Tuning |
 |---|---|---|---|---|
@@ -70,17 +70,15 @@ Each question's `validation_status` gives the first of these that applies:
 
 The audit also covered six questions listed under the first two statuses (0, 1, 4, 5, 6 and 68).
 
-## GT versions
+## Corrections from the audit
 
 The audit led to 34 changes in the GT claims of 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66 and
 68; seven of them in this folder): 18 claims rewritten, 15 deleted and 1 added.
 `../gt_v2_changes.jsonl` lists each change with the claim before and after and the basis in the
 CPIC source.
 
-- `gt_claims` holds the corrected claims (version 2): 2,026 claims in the evaluation set.
-- For the 10 changed questions, `gt_claims_v1` keeps the original claims (version 1): 2,040 claims
-  in the evaluation set. The scores reported in the paper use version 2; `../../Results` holds
-  the scores of these 10 questions against both versions.
+- `gt_claims` holds the corrected claims, which the scores reported in the paper use.
+  `../../Results` describes how these 10 questions were scored again.
 - `ground_truth`, the long-form answer, was not edited. Where it differs from `gt_claims`, the
   claims are the corrected text.
 
@@ -96,8 +94,7 @@ CPIC source.
 | `validation_status` | `pharmacist-reviewed`, `LLM-audited` or `unverified` (see Validation) |
 | `question` | the question text |
 | `ground_truth` | the GT answer |
-| `gt_claims` | the curated GT claims, version 2 |
-| `gt_claims_v1` | the original GT claims; present only for the questions whose claims changed (12, 25, 45, 55, 64, 66, 68) |
+| `gt_claims` | the curated GT claims |
 
 The text classifiers' two-fold cross-validation split of the 135 evaluation questions is in
 `../folds.txt` (one question ID and its fold, 0 or 1, per line); the trained LLM routers' split

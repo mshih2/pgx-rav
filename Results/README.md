@@ -9,7 +9,7 @@ frontier models' answers on the 135 evaluation questions of the question bank
 | `verifier-labels/pipelines/<pipeline>.jsonl` | the three pipelines' answers, claim by claim |
 | `verifier-labels/frontier-paper/<model>.jsonl` | the frontier models' answers reported in the paper, claim by claim |
 | `verifier-labels/frontier-rerun/<model>.jsonl` | the frontier models' rerun answers (CPIC-links prompt), claim by claim |
-| `verifier-labels/gt-v2-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again with both GT versions |
+| `verifier-labels/gt-v2-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again against the corrected claims and, as a control, against the claims before the correction |
 | `routing/decisions.csv` | the pipeline each of the nine routers picked for each question, and the question's fold |
 | `frontier-answers/paper/<model>.jsonl` | the frontier models' answers reported in the paper |
 | `frontier-answers/rerun/<model>.jsonl` | the frontier models' rerun answers |
@@ -50,7 +50,7 @@ calls per question. Scored on 2026-11-27. Seven answers are missing:
 | `gemini-3.8-flash` | 66 | no usable reply after three resends |
 | `gemini-3.1-pro-preview` | 66, 79, 84 | no usable reply after three resends |
 
-**GT version 2 rescoring.** The GT claims of 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68)
+**Rescoring after the GT audit.** The GT claims of 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68)
 were corrected after an audit (`../Question-bank/gt_v2_changes.jsonl`). For these questions, the
 pipeline answers, each frontier model's `main` answer of the paper runs and its rerun answer were
 scored again on 2026-11-28 through the whole verifier, once against the corrected claims
@@ -68,7 +68,7 @@ One JSON record per scored answer:
 | `system` | the pipeline or the model |
 | `run` | `r1` for a pipeline; `main` or `repeat<k>` for a frontier model |
 | `question_id`, `tier` | as in the question bank |
-| `gt_version` | `v1`: the original GT claims; `v2`: the corrected claims. The scores reported in the paper use `v2`, as described under [Scores](#scores) |
+| `gt_version` | `v2`: the GT claims of the question bank, which include the audit's corrections; `v1`: the claims before these corrections. The scores reported in the paper use `v2`, as described under [Scores](#scores) |
 | `label_judge` | the labelling judge |
 | `scored` | `paper` for the first scoring, otherwise the date of a later scoring |
 | `n_answer_claims`, `n_gt_claims`, `n_extra` | the claim counts that enter the score |
